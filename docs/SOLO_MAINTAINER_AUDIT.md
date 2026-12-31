@@ -1,7 +1,7 @@
 # Solo Maintainer Guardrails & Anti-Bloat Audit Report
 
-**Generated:** `2026-12-31 16:59:38Z`
-**Audit Mode:** `Standard`
+**Generated:** `2026-12-31 22:55:06Z`
+**Audit Mode:** `Strict`
 **Verdict:** ![Status](https://img.shields.io/badge/Solo_Maintainer_Audit-PASSING-brightgreen)
 
 ## Executive Summary
@@ -42,7 +42,7 @@ Codebase adheres to 100% Python monoculture (no polyglot sprawl).
 
 **Details:**
 ```text
-Active runtime dependencies: 8/8 (within budget).
+Active runtime dependencies: 7/8 (within budget).
 ```
 
 #### ✅ Heavyweight / Daemon Proscription
@@ -56,7 +56,7 @@ Zero heavyweight (PyTorch/Spark) or broker (Celery/Kafka) deps.
 
 **Details:**
 ```text
-uv.lock is present and non-empty (495 KB).
+uv.lock is present and non-empty (529 KB).
 ```
 
 ### Agent Plugin & Skill Hygiene
