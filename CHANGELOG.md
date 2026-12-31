@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Upgraded all 4 portal pages (`index.html`, `ethopipe/index.html`, `the-project/index.html`, `dispatches/index.html`) to `v0.3.0`, replacing runtime `cdn.tailwindcss.com` with a shared native CSS-variable stylesheet (`assets/styles.css`) and vanilla JS controller (`assets/site.js`).
+- Added mobile navigation drawers, `aria-label` + `:focus-visible` accessibility support, an interactive browser-based EthoPipe Validator & Darwin Core `MeasurementOrFact` sandbox, a Selected Instruments & Projects showcase (EthoPipe + CanidFold), and live DEV.to API + CoderLegion integration.
+
 ## [0.3.0] - 2026-12-31
 
 ### Added
