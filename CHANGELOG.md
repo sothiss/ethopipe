@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Localized Kimball Star Schema SQLite storage adapter (`src/pipeline/storage.py`) using Python stdlib `sqlite3` with zero external dependencies, enforcing DB-level veterinary physiological `CHECK` bounds (`[30, 250]` BPM), `dim_subject`/`dim_session`/`dim_time` deduplication, `fact_observation` & `fact_dwc_measurement` persistence, and `MeasurementOrFact` round-trip export (`feat(pipeline)`).
+- Optional `ETHOPIPE_DB_PATH` persistence in `POST /ingest` (`src/pipeline/api.py`) returning `persisted_dwc_records` and `409 Conflict` on duplicate `ObservationID`.
+- Storage and API persistence test suite (`tests/test_storage.py`) covering DDL constraints, dimension deduplication, Darwin Core round-trips, upsert semantics, and file-backed durability.
+- JOSS manuscript draft (`paper.md`) and verified bibliography (`paper.bib`) with 12 OpenAlex/PubMed-verified references (`Wieczorek2012`, `DePooter2017`, `Wilkinson2016`, `Barker2022`, `Friard2016`, `Mathis2018`, `Horowitz2009`, `Hsu2003`, `Hezzell2013`, `Rishniw2012`, `Dorn2024`, `Cobb2016`).
+
+### Changed
+- Reconciled canine physiological clamp bounds across `src/pipeline/models.py`, `src/pipeline/storage.py`, `docs/VALIDATION.md`, and `docs/SCHEMA.md` against peer-reviewed PubMed literature (`resp_rate_bpm` `6–200`, `body_temp_c` `36.0–41.5 °C`, `cortisol_nmolL` `0.0–1000.0 nmol/L`).
+
 ## [0.2.0] - 2026-10-04
 
 ### Added

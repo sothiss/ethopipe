@@ -28,7 +28,7 @@ Enforces physiological thresholds anchored in peer-reviewed veterinary literatur
 | Field Name | Type | Valid Range | Unit / Description |
 | :--- | :--- | :--- | :--- |
 | `heart_rate_bpm` | `int` | `30` to `250` BPM | Heart rate in beats per minute. Clamped by size category when known. |
-| `resp_rate_bpm` | `int` | `10` to `120` BPM | Respiration rate in breaths per minute. |
+| `resp_rate_bpm` | `int` | `6` to `200` BPM | Respiration rate in breaths per minute (rejects zero/apnea dropouts; permits panting). |
 | `body_temp_c` | `float` | `36.0` to `41.5` °C | Core body temperature in degrees Celsius. |
 | `cortisol_nmolL` | `float \| None` | `0.0` to `1000.0` | Serum or salivary cortisol biomarker concentration. |
 
