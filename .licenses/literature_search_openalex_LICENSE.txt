@@ -1,0 +1,8 @@
+OpenAlex Metadata Usage & License Attribution Notice
+Timestamp: 2026-12-31T12:37:00-03:00
+
+Bibliographic metadata retrieved via OpenAlex using the literature-search-openalex skill.
+Users must review OpenAlex documentation and terms at:
+- https://help.openalex.org/
+
+Always verify the license of any individual papers before reuse.

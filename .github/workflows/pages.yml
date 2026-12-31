@@ -10,6 +10,8 @@ on:
       - "assets/**"
       - "the-project/**"
       - "ethopipe/**"
+      - "canidfold/**"
+      - "dispatches/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -42,6 +44,8 @@ jobs:
           cp -r assets _site/
           cp -r the-project _site/
           cp -r ethopipe _site/
+          cp -r canidfold _site/
+          cp -r dispatches _site/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

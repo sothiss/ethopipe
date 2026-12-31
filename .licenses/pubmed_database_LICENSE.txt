@@ -1,0 +1,9 @@
+PubMed Database Usage & License Attribution Notice
+Timestamp: 2026-12-31T12:33:00-03:00
+
+Literature retrieved via NCBI PubMed E-utilities using the pubmed-database skill.
+Users must review the NCBI PubMed terms and policies at:
+- https://pubmed.ncbi.nlm.nih.gov/disclaimer/
+- https://www.ncbi.nlm.nih.gov/home/about/policies/
+
+Always verify the license of any retrieved papers for reuse restrictions.

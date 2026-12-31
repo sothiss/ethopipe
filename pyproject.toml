@@ -1,6 +1,6 @@
 [project]
 name = "ethopipe"
-version = "0.2.0"
+version = "0.3.0"
 description = "Open-science ethological data ingestion pipeline"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,14 +12,13 @@ license = { text = "MIT" }
 
 
 dependencies = [
-  "fastapi==0.162.0",
-  "pydantic==2.14.2",
-  "pandas==3.1.0",
+  "fastapi==0.165.0",
+  "pydantic==2.14.4",
+  "pandas==3.1.1",
   "uvicorn==0.54.0",
-  "pytest==9.2.0",
   "supabase>=2.33.0",
   "ddtrace>=4.16.1",
-  "sentry-sdk>=2.73.0",
+  "sentry-sdk>=2.73.0,<3.0.0",
 ]
 
 [tool.pytest.ini_options]
@@ -37,11 +36,12 @@ known-first-party = ["src"]
 
 [dependency-groups]
 dev = [
-    "ruff==0.17.3",
+    "ruff==0.17.6",
     "pre-commit>=4.7.0",
-    "hypothesis>=6.170.14",
+    "hypothesis>=6.170.23",
+    "pytest==9.2.0",
     "pytest-cov>=7.1.0",
-    "httpx2>=2.16.0",
+    "httpx>=0.28.1",
     "mypy>=2.4.1",
     "pandas-stubs>=3.1.0.261029",
 ]

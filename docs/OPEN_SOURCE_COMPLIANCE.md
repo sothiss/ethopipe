@@ -1,6 +1,6 @@
 # EthoPipe Code Quality & Open Source Standards Compliance Report
 
-**Audit Date:** 2026-11-04 17:17:34
+**Audit Date:** 2026-12-31 19:55:25
 **Overall Status:** ✅ PASSED
 **Compliance Standard:** JOSS & Open Science FAIR Guidelines
 
@@ -40,7 +40,7 @@
 
 | Standard Check | Status | Details | Remediation |
 | :--- | :---: | :--- | :--- |
-| Unit Test Suite & Coverage Threshold | ✅ Pass | Pytest passed with 92% coverage (Target: >=85%). | - |
+| Unit Test Suite & Coverage Threshold | ✅ Pass | Pytest passed with 91% coverage (Target: >=85%). | - |
 | Adversarial Boundaries (Hypothesis) | ✅ Pass | Property-based boundary fuzzing passed. | - |
 
 ### Supply Chain & Security - ✅ PASS

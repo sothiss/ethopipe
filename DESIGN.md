@@ -2,7 +2,7 @@
 
 > **Canonical Web Domain:** https://thetransparencyproject.me/
 > **Documentation Portal:** https://docs.thetransparencyproject.me
-> **System Version:** `v0.2.0` · **Appearance Mode:** Strict Dark (`class="dark"`)
+> **System Version:** `v0.3.0` · **Appearance Mode:** Strict Dark (`class="dark"`)
 > **Principal Systems Architect:** Alice Severi Gonçalves ([ORCID: 0009-0003-0048-8982](https://orcid.org/0009-0003-0048-8982))
 > **Permanent Software Deposit:** [DOI: 10.5281/zenodo.21211371](https://doi.org/10.5281/zenodo.21211371)
 
@@ -16,7 +16,7 @@ The public web interface for **The Transparency Project** and **EthoPipe** is de
 1. **Editorial Monograph Meets Telemetry Console:** Classical scholarly typography (`Newsreader` optical-size serif italics and warm parchment ink `#f5f2eb`) is paired with precision laboratory instrumentation (`Space Mono` metadata badges, live terminal streams, and syntax-highlighted Darwin Core payloads).
 2. **Visual De-Anthropomorphism:** Color and contrast encode epistemological rigor. Uncalibrated, emotional human prose (`"guilty"`, `"stubborn"`, `"spiteful"`, Fleiss' κ = 0.22) is isolated in muted clinical coral (`error` `#ffb4ab`), whereas temperature-clamped (`T = 0.0`) validated outputs illuminate in `telemetry-emerald` (`#68b087`) and `citation-amber` (`#d6a46e`).
 3. **Atmospheric Restraint:** Deep charcoal-obsidian surfaces (`#080809` to `#201f1e`) with hairline `6%` white borders (`rgba(255, 255, 255, 0.06)`) prevent visual halation during extended reading of technical schemas and peer-reviewed citations.
-4. **Zero-Build Solo Maintainer Sustainability:** In strict compliance with the **Solo Maintainer Charter**, the entire web portal operates with **zero Node.js, npm, TypeScript, or bundler toolchains**—shipping as self-contained semantic HTML5, inline token configuration, SVG vector marks, and a dependency-free vanilla JavaScript state controller.
+4. **Zero-Build Solo Maintainer Sustainability:** In strict compliance with the **Solo Maintainer Charter**, the entire web portal operates with **zero Node.js, npm, TypeScript, bundler toolchains, or runtime CSS CDNs**—shipping as semantic HTML5, a shared native CSS-variable stylesheet ([`assets/styles.css`](file:///h:/Ethopipe%20backup%2030-10/ethopipe/assets/styles.css)), SVG vector marks, and a dependency-free vanilla JavaScript controller ([`assets/site.js`](file:///h:/Ethopipe%20backup%2030-10/ethopipe/assets/site.js)).
 
 ### Anti-Patterns (Strictly Prohibited)
 - **No Light-Mode Bleed or Harsh Pure-White Canvases:** Never render `#ffffff` page backgrounds; reserve pure `#ffffff` strictly for micro-highlights and primary CTA hover states.
