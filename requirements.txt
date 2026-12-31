@@ -24,7 +24,7 @@ cryptography==51.0.1
     # via pyjwt
 ddtrace==4.18.0
     # via ethopipe
-ddtrace-internal==0.3.0
+ddtrace-internal==0.6.0
     # via ddtrace
 deprecation==2.1.0
     # via
@@ -32,7 +32,7 @@ deprecation==2.1.0
     #   storage3
 envier==0.6.1
     # via ddtrace
-fastapi==0.165.0
+fastapi==0.170.1
     # via ethopipe
 h11==0.16.0
     # via
@@ -71,7 +71,7 @@ opentelemetry-api==1.46.2
     #   fastapi
 packaging==26.4
     # via deprecation
-pandas==3.1.1
+pandas==3.1.2
     # via ethopipe
 postgrest==2.34.3
     # via supabase
@@ -95,7 +95,7 @@ python-dateutil==4.0.0
     # via pandas
 realtime==2.34.3
     # via supabase
-sentry-sdk==2.78.0
+sentry-sdk==3.1.0
     # via ethopipe
 starlette==1.11.2
     # via fastapi
@@ -127,9 +127,9 @@ tzdata==2026.6
     #   python-dateutil
 urllib3==2.8.1
     # via sentry-sdk
-uvicorn==0.54.0
+uvicorn==0.58.0
     # via ethopipe
-websockets==15.0.1
+websockets==17.4
     # via realtime
 wrapt==2.5.2
     # via ddtrace
