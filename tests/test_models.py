@@ -117,22 +117,59 @@ def test_physiological_clamping() -> None:
             cortisol_nmolL=150.0,
         )
 
-    # Respiration out of bounds (<0 or >200)
-    with pytest.raises(ValidationError):
-        PhysioMeasurement(
+    # Respiration out of bounds (<6 or >200)
+    for bad_rr in (0, 5, 210):
+        with pytest.raises(ValidationError):
+            PhysioMeasurement(
+                heart_rate_bpm=100,
+                resp_rate_bpm=bad_rr,
+                body_temp_c=38.5,
+                cortisol_nmolL=150.0,
+            )
+
+    for good_rr in (6, 200):
+        p = PhysioMeasurement(
             heart_rate_bpm=100,
-            resp_rate_bpm=210,
+            resp_rate_bpm=good_rr,
             body_temp_c=38.5,
             cortisol_nmolL=150.0,
         )
+        assert p.resp_rate_bpm == good_rr
 
-    # Temperature out of bounds (<36.0 or >41.0)
+    # Temperature out of bounds (<36.0 or >41.5)
+    for bad_temp in (35.9, 41.6):
+        with pytest.raises(ValidationError):
+            PhysioMeasurement(
+                heart_rate_bpm=100,
+                resp_rate_bpm=20,
+                body_temp_c=bad_temp,
+                cortisol_nmolL=150.0,
+            )
+
+    p_temp_max = PhysioMeasurement(
+        heart_rate_bpm=100,
+        resp_rate_bpm=20,
+        body_temp_c=41.5,
+        cortisol_nmolL=150.0,
+    )
+    assert p_temp_max.body_temp_c == 41.5
+
+    # Cortisol bounds (0.0 to 1000.0 nmol/L)
+    for good_cort in (932.3, 1000.0):
+        p_cort = PhysioMeasurement(
+            heart_rate_bpm=100,
+            resp_rate_bpm=20,
+            body_temp_c=38.5,
+            cortisol_nmolL=good_cort,
+        )
+        assert p_cort.cortisol_nmolL == good_cort
+
     with pytest.raises(ValidationError):
         PhysioMeasurement(
             heart_rate_bpm=100,
             resp_rate_bpm=20,
-            body_temp_c=35.9,
-            cortisol_nmolL=150.0,
+            body_temp_c=38.5,
+            cortisol_nmolL=1000.1,
         )
 
 

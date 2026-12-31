@@ -228,7 +228,7 @@ class PhysioMeasurement(BaseModel):
     )
     resp_rate_bpm: int = Field(
         ...,
-        ge=0,
+        ge=6,
         le=200,
         validation_alias=AliasChoices("resp_rate_bpm", "RespRate_BPM"),
         serialization_alias="RespRate_BPM",
@@ -236,14 +236,14 @@ class PhysioMeasurement(BaseModel):
     body_temp_c: float = Field(
         ...,
         ge=36.0,
-        le=41.0,
+        le=41.5,
         validation_alias=AliasChoices("body_temp_c", "BodyTemp_C"),
         serialization_alias="BodyTemp_C",
     )
     cortisol_nmolL: float = Field(
         ...,
         ge=0.0,
-        le=600.0,
+        le=1000.0,
         validation_alias=AliasChoices("cortisol_nmolL", "Cortisol_nmolL"),
         serialization_alias="Cortisol_nmolL",
     )

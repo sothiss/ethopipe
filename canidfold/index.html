@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CanidFold v0.2.0 — Deterministic structural biology gap auditor and ModelCIF preparation pipeline for the Canidae family (taxonomy_id:9608)." />
+  <link rel="canonical" href="https://thetransparencyproject.me/canidfold/" />
+  <meta property="og:title" content="CanidFold v0.2.0 — Canidae Structural Biology &amp; ModelCIF Pipeline" />
+  <meta property="og:description" content="Auditing live UniProtKB Canidae proteomes against AlphaFold DB v6 and packaging reproducible ModelCIF structures for ModelArchive, Zenodo, Hugging Face, and Kaggle." />
+  <meta property="og:image" content="https://thetransparencyproject.me/assets/canidfold-p49823-plddt.png" />
+  <title>CanidFold v0.2.0 — Canidae Structural Biology &amp; ModelCIF Pipeline</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GT-WRCT9QJ7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GT-WRCT9QJ7');
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MZ752M23');</script>
+  <!-- End Google Tag Manager -->
+
+  <link rel="icon" type="image/svg+xml" href="/assets/brand-mark.svg" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MZ752M23" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="glow-amber"></div>
+    <div class="glow-mist"></div>
+    <div class="glow-emerald"></div>
+  </div>
+
+  <header>
+    <nav class="floating-nav" aria-label="Primary navigation">
+      <a class="brand-lockup" href="/" aria-label="The Transparency Project home">
+        <div class="brand-avatar"><img src="/assets/brand-mark.svg" alt="The Transparency Project Emblem" /></div>
+        <div>
+          <span class="brand-title">The Transparency Project</span>
+          <span class="brand-sub">Canine Spectrum · CanidFold v0.2.0</span>
+        </div>
+      </a>
+
+      <div class="nav-pill">
+        <a class="nav-link" href="/the-project/">The Project</a>
+        <a class="nav-link" href="/ethopipe/">EthoPipe</a>
+        <a class="nav-link" href="/canidfold/" aria-current="page">CanidFold</a>
+        <a class="nav-link" href="/#ai-journey">Timeline</a>
+        <a class="nav-link" href="/dispatches/">Dispatches</a>
+        <a class="nav-link" href="https://docs.thetransparencyproject.me" rel="noopener noreferrer" target="_blank">Docs ↗</a>
+        <a class="nav-link nav-link-amber" href="https://doi.org/10.5281/zenodo.25821298" rel="noopener noreferrer" target="_blank">Zenodo ↗</a>
+      </div>
+
+      <div class="header-actions">
+        <a class="gh-pill" href="https://github.com/sothiss/canidfold" rel="noopener noreferrer" target="_blank" aria-label="CanidFold GitHub repository and stars">
+          <span>CanidFold</span>
+          <img src="https://img.shields.io/github/stars/sothiss/canidfold?style=flat&amp;color=232628&amp;labelColor=0D0E0F" alt="CanidFold GitHub stars" />
+        </a>
+        <a class="icon-circle" href="https://orcid.org/0009-0003-0048-8982" rel="noopener noreferrer" target="_blank" aria-label="ORCID profile for Alice Severi Gonçalves" title="ORCID: 0009-0003-0048-8982">
+          <span class="material-symbols-outlined" style="font-size:16px">person</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" data-drawer-open aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="material-symbols-outlined" style="font-size:20px">menu</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <dialog id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
+    <div class="drawer-sheet">
+      <div>
+        <div class="mobile-drawer-head">
+          <span class="font-mono text-amber" style="font-size:11px;letter-spacing:0.12em">CANIDFOLD // v0.2.0</span>
+          <button type="button" class="icon-circle" data-drawer-close aria-label="Close navigation menu" autofocus>
+            <span class="material-symbols-outlined" style="font-size:18px">close</span>
+          </button>
+        </div>
+        <nav class="mobile-drawer-nav" aria-label="Mobile routes">
+          <a class="mobile-drawer-link" href="/">Studio Hub <span>00</span></a>
+          <a class="mobile-drawer-link" href="/the-project/">The Project (Thesis) <span>01</span></a>
+          <a class="mobile-drawer-link" href="/ethopipe/">EthoPipe v0.3.0 <span>02</span></a>
+          <a class="mobile-drawer-link" href="/canidfold/" aria-current="page">CanidFold v0.2.0 <span>03</span></a>
+          <a class="mobile-drawer-link" href="/#ai-journey">Evolutionary Timeline <span>04</span></a>
+          <a class="mobile-drawer-link" href="/dispatches/">Dispatches &amp; DEV.to <span>05</span></a>
+        </nav>
+      </div>
+      <div class="mobile-drawer-foot">
+        <a class="text-amber" href="https://doi.org/10.5281/zenodo.25821298" rel="noopener noreferrer" target="_blank">Zenodo: 10.5281/zenodo.25821298 ↗</a>
+        <a class="text-amber" href="https://huggingface.co/datasets/Sothiss/canidfold" rel="noopener noreferrer" target="_blank">Hugging Face Dataset ↗</a>
+        <a class="text-amber" href="https://modelarchive.org/doi/10.5452/ma-zsjq7" rel="noopener noreferrer" target="_blank">ModelArchive ma-zsjq7 ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main-content" class="page-main">
+    <!-- Hero -->
+    <section class="container-hub hero-block">
+      <div class="status-pill">
+        <span class="pulse-dot pulse-dot-amber" aria-hidden="true"></span>
+        <span>CANINE SPECTRUM // TAXONOMY_ID:9608 · CANIDFOLD v0.2.0 · 22/22 MODELCIF VALIDATED</span>
+      </div>
+
+      <h1 class="hero-h1">
+        CanidFold: Deterministic <em class="font-serif italic text-amber" style="font-weight:300">structural biology gap auditor</em> &amp; ModelCIF pipeline for Canidae.
+      </h1>
+      <p class="hero-lead">
+        Audits live UniProtKB proteomes across domestic dogs (<code class="inline-code">UP000805418</code>), dingoes (<code class="inline-code">UP000694391</code>), and red foxes (<code class="inline-code">UP001652641</code>) against AlphaFold DB v6, classifies every missing or drifted sequence by root cause, and packages open-weights structures for ModelArchive and 3D-Beacons deposition.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://huggingface.co/datasets/Sothiss/canidfold" rel="noopener noreferrer" target="_blank">
+          <span>Hugging Face Dataset ↗</span>
+        </a>
+        <a class="btn btn-secondary" href="https://doi.org/10.5281/zenodo.25821298" rel="noopener noreferrer" target="_blank">
+          <span class="material-symbols-outlined text-amber" style="font-size:15px">dataset</span>
+          <span>Zenodo DOI ↗</span>
+        </a>
+        <a class="btn btn-secondary" href="https://modelarchive.org/doi/10.5452/ma-zsjq7" rel="noopener noreferrer" target="_blank">
+          <span class="material-symbols-outlined text-emerald" style="font-size:15px">hub</span>
+          <span>ModelArchive ma-zsjq7 ↗</span>
+        </a>
+        <a class="btn btn-secondary" href="https://www.kaggle.com/datasets/aliceseverigoncalves/canidfold-canidae-structures" rel="noopener noreferrer" target="_blank">
+          <span>Kaggle Dataset ↗</span>
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/sothiss/canidfold" rel="noopener noreferrer" target="_blank">
+          <span>GitHub ↗</span>
+        </a>
+      </div>
+
+      <div class="meta-strip grid-5" style="margin-block-start:0.75rem">
+        <div class="meta-cell">
+          <span class="meta-label">Zenodo Deposit (v0.2.0)</span>
+          <a class="meta-value text-amber" href="https://doi.org/10.5281/zenodo.25821298" rel="noopener noreferrer" target="_blank">10.5281/zenodo.25821298 ↗</a>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">ModelArchive Pilot</span>
+          <a class="meta-value text-emerald" href="https://modelarchive.org/doi/10.5452/ma-zsjq7" rel="noopener noreferrer" target="_blank">10.5452/ma-zsjq7 ↗</a>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Hugging Face Dataset</span>
+          <a class="meta-value text-amber" href="https://huggingface.co/datasets/Sothiss/canidfold" rel="noopener noreferrer" target="_blank">Sothiss/canidfold ↗</a>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Kaggle Profile</span>
+          <a class="meta-value text-primary" href="https://www.kaggle.com/aliceseverigoncalves" rel="noopener noreferrer" target="_blank">aliceseverigoncalves ↗</a>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Dual Open Licensing</span>
+          <span class="meta-value text-emerald">MIT (Code) · CC BY 4.0 (Data)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Structural Gap Problem Space -->
+    <section class="section section-band" aria-labelledby="gap-heading">
+      <div class="container-hub">
+        <div class="section-header">
+          <div>
+            <span class="kicker">01 / Structural Gap Landscape</span>
+            <h2 id="gap-heading" class="section-title">Why AlphaFold DB v6 Leaves Gaps Across Canidae</h2>
+          </div>
+          <p class="section-lead">Separating CPU-only deterministic provenance auditing from GPU structure prediction across <code class="inline-code">taxonomy_id:9608</code>.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="badge badge-amber">CUTOFF WALLS</span>
+              <h3 class="project-title" style="margin-block-start:0.75rem">Large Veterinary Proteins Excluded</h3>
+              <p class="text-secondary" style="font-size:13.5px;margin:0.65rem 0 0">
+                Non-model unreviewed (TrEMBL) proteins &gt;1,280 aa and all proteins &gt;2,700 aa are omitted from AFDB v6—excluding high-value veterinary targets such as dystrophin, von Willebrand factor, fibrocystin, and ryanodine receptor 2.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="badge badge-error">SEQUENCE DRIFT</span>
+              <h3 class="project-title" style="margin-block-start:0.75rem">Stale Models &amp; Wild Canids</h3>
+              <p class="text-secondary" style="font-size:13.5px;margin:0.65rem 0 0">
+                UniProt updates and newly minted wild-canid proteomes after AFDB's <code class="inline-code">2025_03</code> baseline return HTTP <code class="inline-code">404</code> or silently serve stale models whose sequences mismatch canonical records.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="badge badge-emerald">RESIDUE HYGIENE</span>
+              <h3 class="project-title" style="margin-block-start:0.75rem">Quarantine Before GPU Compute</h3>
+              <p class="text-secondary" style="font-size:13.5px;margin:0.65rem 0 0">
+                Isolates truncated fragments, sequences &lt;16 aa, ambiguous residues (<code class="inline-code">X</code>, <code class="inline-code">B</code>, <code class="inline-code">Z</code>, <code class="inline-code">J</code>), and true selenoproteins (<code class="inline-code">U</code>) before spending GPU cycles.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Pilot Folding Results & Mol* Renders -->
+    <section class="section container-hub" aria-labelledby="pilot-heading">
+      <div class="section-header">
+        <div>
+          <span class="kicker kicker-emerald">02 / Pilot Folding Results · smoke_20261230 &amp; pilot_cohort_v1</span>
+          <h2 id="pilot-heading" class="section-title">AMBER-Relaxed Canidae Structures (RTX 3060 12GB)</h2>
+        </div>
+        <p class="section-lead">LocalColabFold 1.6.3 (<code class="inline-code">alphafold2_ptm</code>, 5 models, 3 recycles, <code class="inline-code">--amber --use-gpu-relax</code>) achieving 22/22 validated <code class="inline-code">mmcif_ma.dic</code> ModelCIF structures.</p>
+      </div>
+
+      <div class="grid-2" style="margin-block-end:1.5rem">
+        <article class="project-card">
+          <div>
+            <div class="project-header">
+              <div>
+                <span class="badge badge-emerald">MODELARCHIVE: MA-ZSJQ7 (STAGE 1/2)</span>
+                <h3 class="project-title">P49823 (PDHA1, 388 aa)</h3>
+              </div>
+              <span class="font-mono text-emerald" style="font-size:12px">pLDDT 94.17</span>
+            </div>
+            <p class="font-mono text-muted" style="font-size:11px;margin:0.4rem 0 0.9rem">P49823|9615|2|F2DEC6B9D5370AC3 · Rank 1 (model_2, AMBER-relaxed)</p>
+            <img src="/assets/canidfold-p49823-plddt.png" alt="Mol* pLDDT confidence render for Canis lupus familiaris PDHA1 (P49823)" class="mol-render" />
+            <div class="badge-row">
+              <span class="badge badge-emerald">mean pLDDT: 94.17</span>
+              <span class="badge badge-amber">pTM: 0.900</span>
+              <span class="badge">&ge;90: 92.5%</span>
+              <span class="badge">&ge;70: 92.8%</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a class="text-emerald" href="https://modelarchive.org/doi/10.5452/ma-zsjq7" rel="noopener noreferrer" target="_blank">Inspect ma-zsjq7 on ModelArchive ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-header">
+              <div>
+                <span class="badge badge-amber">SMOKE_20261230 PILOT</span>
+                <h3 class="project-title">P54835 (TUFM, 450 aa)</h3>
+              </div>
+              <span class="font-mono text-amber" style="font-size:12px">pLDDT 85.26</span>
+            </div>
+            <p class="font-mono text-muted" style="font-size:11px;margin:0.4rem 0 0.9rem">P54835|9615|2|75A26E015DF22181 · Rank 1 (model_3, AMBER-relaxed)</p>
+            <img src="/assets/canidfold-p54835-plddt.png" alt="Mol* pLDDT confidence render for Canis lupus familiaris TUFM (P54835)" class="mol-render" />
+            <div class="badge-row">
+              <span class="badge badge-emerald">mean pLDDT: 85.26</span>
+              <span class="badge badge-amber">pTM: 0.790</span>
+              <span class="badge">&ge;90: 63.6%</span>
+              <span class="badge">&ge;70: 89.6%</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a class="text-amber" href="https://huggingface.co/datasets/Sothiss/canidfold" rel="noopener noreferrer" target="_blank">Full Pilot Cohort on Hugging Face ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="card-well" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem">
+        <div>
+          <span class="font-mono text-primary" style="font-size:13px;display:block">pilot_cohort_v1 · 20 Balanced Targets (10 Dog + 10 Red Fox, 205–617 aa)</span>
+          <span class="text-secondary" style="font-size:12.5px">Completed in 1h49m14s on RTX 3060 OC 12GB (WSL2 ADR-005 pinned VRAM · 68x warm-model speedup · mean pLDDT 81.94).</span>
+        </div>
+        <a class="font-mono text-amber" style="font-size:12px" href="https://colab.research.google.com/github/sothiss/canidfold/blob/main/notebooks/explore_canidfold.ipynb" rel="noopener noreferrer" target="_blank">Open Interactive Colab Notebook ↗</a>
+      </div>
+    </section>
+
+    <!-- Section 03: Deterministic Compute Triage -->
+    <section class="section section-band" aria-labelledby="triage-heading">
+      <div class="container-hub">
+        <div class="section-header">
+          <div>
+            <span class="kicker">03 / Pydantic v2 ComputeTier Engine</span>
+            <h2 id="triage-heading" class="section-title">7-Tier Deterministic Compute Triage</h2>
+          </div>
+          <p class="section-lead">Every audited UniProt accession is deterministically routed prior to structure prediction.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card card-instrument"><span class="badge">none_already_modeled</span><p class="text-secondary" style="font-size:12.5px;margin:0.75rem 0 0">AFDB v6 HTTP 200 with exact canonical sequence match; skipped cleanly.</p></div>
+          <div class="card card-instrument"><span class="badge badge-emerald">local_rtx_3060</span><p class="text-secondary" style="font-size:12.5px;margin:0.75rem 0 0">Clean standard 20 AA, full-length, 16–850 aa; priority local folding (12 GB VRAM).</p></div>
+          <div class="card card-instrument"><span class="badge badge-amber">local_rtx_3060_caution</span><p class="text-secondary" style="font-size:12.5px;margin:0.75rem 0 0">Clean standard 20 AA, 851–1,000 aa; local folding with capped <code class="inline-code">--max-msa</code>.</p></div>
+          <div class="card card-instrument"><span class="badge badge-amber">cloud_burst</span><p class="text-secondary" style="font-size:12.5px;margin:0.75rem 0 0">1,001–2,700 aa targets queued for high-VRAM cloud GPUs (L4 / A100).</p></div>
+          <div class="card card-instrument"><span class="badge">domain_split_required</span><p class="text-secondary" style="font-size:12.5px;margin:0.75rem 0 0">Proteins &gt;2,700 aa requiring domain boundary segmentation.</p></div>
+          <div class="card card-instrument"><span class="badge badge-emerald">special_selenoprotein</span><p class="text-secondary" style="font-size:12.5px;margin:0.75rem 0 0">Non-standard residue set is strictly <code class="inline-code">{"U"}</code> (selenocysteine).</p></div>
+          <div class="card card-instrument"><span class="badge badge-error">quarantine_do_not_fold</span><p class="text-secondary" style="font-size:12.5px;margin:0.75rem 0 0">Fragments, &lt;16 aa, or ambiguous residues (<code class="inline-code">X, B, Z, J</code>) excluded by default.</p></div>
+          <div class="card card-instrument"><span class="badge badge-emerald">CC BY 4.0 Open Weights</span><p class="text-secondary" style="font-size:12.5px;margin:0.75rem 0 0">Strictly ColabFold/AF2, Boltz-2 (MIT), or OpenFold3 (Apache 2.0) for public federation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Quickstart CLI -->
+    <section class="section container-hub" aria-labelledby="canidfold-cli-heading">
+      <div class="section-header">
+        <div>
+          <span class="kicker kicker-emerald">04 / Reproducible CLI &amp; Exports</span>
+          <h2 id="canidfold-cli-heading" class="section-title">CanidFold Quickstart &amp; ModelCIF Packaging</h2>
+        </div>
+        <span class="font-mono text-muted" style="font-size:12px">Python 3.12+ · uv · Typer CLI</span>
+      </div>
+      <div class="code-window">
+        <div class="code-bar"><span class="font-mono text-amber" style="font-size:12px">uv run canidfold (Audit → Drift Check → ModelCIF → Kaggle / HF Export)</span><span class="meta-label">Apache / MIT / CC BY 4.0</span></div>
+        <div class="code-body"><pre><code>git clone https://github.com/sothiss/canidfold.git &amp;&amp; cd canidfold
+uv sync
+uv run canidfold audit --taxon 9608 --min-len 200 --max-len 850 --limit 50 --out-dir data/manifests
+uv run canidfold check-drift --proteome UP000805418 --reviewed-only --limit 50
+uv run canidfold package-modelcif --run-dir runs/pilot_cohort_v1 --out-dir data/modelcif/pilot_cohort_v1 --fasta data/fasta/pilot_cohort_v1.fasta</code></pre></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-hub">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.65rem;margin-block-end:0.75rem">
+            <img src="/assets/brand-mark.svg" alt="The Transparency Project Emblem" style="width:28px;height:28px;border-radius:9999px" />
+            <span class="font-serif italic text-primary" style="font-size:1.35rem">The Transparency Project</span>
+            <span class="badge badge-amber">CanidFold v0.2.0</span>
+          </div>
+          <p class="text-secondary" style="font-size:13px;max-width:34rem;margin:0">
+            Open-science biological informatics consortium and Research Software Engineering portfolio of Alice Severi Gonçalves.
+          </p>
+        </div>
+        <div>
+          <span class="meta-label" style="display:block;margin-block-end:0.5rem">Scholarly Authority</span>
+          <div class="font-mono" style="font-size:12px;display:flex;flex-direction:column;gap:0.35rem">
+            <span class="text-secondary">Architect: <strong class="text-primary">Alice Severi Gonçalves</strong></span>
+            <a class="text-amber" href="https://orcid.org/0009-0003-0048-8982" rel="noopener noreferrer" target="_blank">ORCID: 0009-0003-0048-8982 ↗</a>
+            <a class="text-amber" href="https://doi.org/10.5281/zenodo.25821298" rel="noopener noreferrer" target="_blank">CanidFold DOI: 10.5281/zenodo.25821298 ↗</a>
+            <a class="text-emerald" href="https://modelarchive.org/doi/10.5452/ma-zsjq7" rel="noopener noreferrer" target="_blank">ModelArchive: ma-zsjq7 ↗</a>
+          </div>
+        </div>
+        <div>
+          <span class="meta-label" style="display:block;margin-block-end:0.5rem">Navigation</span>
+          <div class="font-mono" style="font-size:12px;display:flex;flex-direction:column;gap:0.35rem">
+            <a href="/">Studio Hub</a>
+            <a href="/the-project/">The Project (Thesis)</a>
+            <a href="/ethopipe/">EthoPipe v0.3.0 Docs &amp; Sandbox</a>
+            <a href="/dispatches/">Dispatches, DEV.to &amp; CoderLegion</a>
+          </div>
+        </div>
+      </div>
+      <div class="social-strip" data-social-strip></div>
+      <div class="footer-bottom">
+        <span>© 2025–2026 The Transparency Project · Alice Severi Gonçalves · MIT / CC-BY-4.0</span>
+        <span>Zero-CDN Native CSS &amp; Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

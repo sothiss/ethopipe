@@ -11,6 +11,7 @@ from pydantic import BaseModel
 
 from src.pipeline.agent import run_ethopipe_agent
 from src.pipeline.models import CanineObservation
+from src.pipeline.storage import DuplicateObservationError, SQLiteStarSchemaAdapter
 
 # Initialize Sentry with Agent Tracing, Full Tracing, and Prompt PII capture
 SENTRY_DSN = os.getenv(
@@ -106,10 +107,22 @@ def ingest_incident(
     data: CanineObservation,
     username: Annotated[str, Depends(get_current_username)],
 ) -> dict:
-    return {
+    response: dict[str, Any] = {
         "status": "valid",
         "incident": data.model_dump(by_alias=True),
     }
+    db_path = os.getenv("ETHOPIPE_DB_PATH")
+    if db_path:
+        with SQLiteStarSchemaAdapter(db_path) as adapter:
+            try:
+                persisted = adapter.save_observation(data)
+            except DuplicateObservationError as exc:
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail=str(exc),
+                ) from exc
+        response["persisted_dwc_records"] = persisted
+    return response
 
 
 @app.post("/agent/run")
