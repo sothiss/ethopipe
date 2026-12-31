@@ -28,8 +28,8 @@ To enforce absolute reproducibility and data integrity, the pipeline completely 
 (Messy Handler Notes)       (Clamped Temp: 0.0)         (Type Enforced Bounds)     (Global Data Interop)
 
 
-1. **Semantic Parsing (Extract):** Ingests raw text strings utilizing the advanced `gemini-3.5-flash` architecture. By locking the model's generation temperature parameter strictly to absolute zero (`0.0`) and activating structured JSON output configurations backed by schema exports, the model is stripped of creative expression. It functions strictly as a deterministic text-cleaning clerk, mapping qualitative human prose down to typed key-value records while leaving the context window immune to stochastic variance or hallucinations.
-2. **Type Enforcement Matrix (Transform):** Intercepted arrays pass directly into localized Pydantic validation models configured with `ConfigDict(strict=True)`. This engine acts as an unyielding filter that hardcodes biological and morphological constraints derived directly from published veterinary literature—such as mathematically restricting canine heart rate inputs strictly between `30` and `250 BPM` (derived from the *Merck Veterinary Manual*). Any entries containing non-scientific designations, string typos, or malformed data are instantly rejected at the gate and routed to a background quarantine queue.
+1. **Semantic Parsing (Extract):** Ingests raw text strings utilizing the advanced `gemini-3.5-flash` architecture via `src/pipeline/parser.py`. By locking the model's generation temperature parameter strictly to absolute zero (`0.0`) and binding `CanineObservation.model_json_schema()` directly into Gemini's `responseJsonSchema` configuration, the model is stripped of creative expression. It functions strictly as a deterministic text-cleaning clerk, mapping qualitative human prose down to typed key-value records while leaving the context window immune to stochastic variance or hallucinations.
+2. **Type Enforcement Matrix (Transform):** Intercepted arrays pass directly into localized Pydantic validation models configured with `ConfigDict(strict=True)` in `src/pipeline/models.py`. This engine acts as an unyielding filter that hardcodes biological and morphological constraints reconciled against peer-reviewed veterinary literature (including the *Merck Veterinary Manual* and PubMed studies)—such as restricting canine heart rates to `30–250 BPM`, respiratory rates to `6–200 BPM`, body temperatures to `36.0–41.5 °C`, and cortisol to `0.0–1000.0 nmol/L`. Any entries containing non-scientific designations, anthropomorphic terms, string typos, or out-of-bounds values are rejected at the gate.
 3. **Biological Informatics Integration (Load):** Natively aligns verified internal variables with international **Darwin Core (DwC)** metadata schemas to maintain seamless interoperability with global biodiversity informatics platforms (such as GBIF and OBIS):
    * Internal subject identifiers map straight to `dwc:individualID`.
    * Temporal vectors utilize strict ISO 8601 formatting under `dwc:eventDate`.
@@ -37,14 +37,14 @@ To enforce absolute reproducibility and data integrity, the pipeline completely 
    * Categorical frequencies or durations assign to `dwc:measurementValue`.
    * Methodological classifications leverage `dwc:basisOfRecord`, cleanly segregating human visual coding logs (`HumanObservation`) from telemetry ingested directly from physical sensors (`MachineObservation`).
 
-Finalized structures are organized into a query-optimized relational **Star Schema**, ensuring clean dimensionality for advanced multidimensional testing (ANOVA, Chi-Square tests of independence) in Pandas or R.
+Finalized structures persist through the zero-dependency Python stdlib `sqlite3` Kimball **Star Schema** adapter (`src/pipeline/storage.py`)—enforcing database-level physiological `CHECK` constraints, `dim_subject`/`dim_session`/`dim_time` deduplication, and `MeasurementOrFact` round-trip export—with optional persistence on `POST /ingest` via `ETHOPIPE_DB_PATH`, ensuring clean dimensionality for statistical testing in Pandas or R.
 
 ---
 
 ## 🚀 3. Installation & Quickstart
 
 ### Prerequisites
-- Python `3.11` or `3.12`
+- Python `>= 3.11`
 - `uv` (recommended) or `pip`
 
 ### Installation
@@ -70,7 +70,7 @@ pip install -r requirements.txt
 Run the FastAPI ingestion service locally:
 
 ```bash
-uv run uvicorn src.pipeline.main:app --reload --port 8000
+uv run uvicorn src.pipeline.api:app --reload --port 8000
 ```
 
 Validate a canine ethological observation payload:
@@ -109,34 +109,34 @@ Run the quality assurance suite:
 
 ## 🤖 4. Continuous Integration & Code Guardrails
 
-To preserve code health and protect against dependency drift ("bit rot") over long-term research cycles, this repository enforces a rigorous, multi-stage automated Continuous Integration (CI) engine via GitHub Actions (`.github/workflows/ci.yml`) on every code push or pull request to the `main` branch:
+To preserve code health and protect against dependency drift ("bit rot") over long-term research cycles, this repository enforces an automated Continuous Integration (CI) pipeline via GitHub Actions (`.github/workflows/ci.yml`) on pushes and pull requests to `main`:
 
-1. **`lint` (Programmatic Styling & Hygiene Gate):** * Validates absolute style consistency using the `Black` formatting check suite across your files.
-   * Statically reviews syntax anomalies and code smells using the high-velocity `Ruff` linter tool.
-2. **`tests` (Functional Regression Gate):**
-   * Spins up isolated execution environments across a matrix of Python `3.11` and `3.12`.
-   * Runs our comprehensive testing layer via `pytest`, executing your verified test cases to ensure edge-case mutations or invalid telemetry boundaries are caught before deployment.
-   * Compiles code coverage metrics via XML reports linked cleanly to Codecov trackers.
-3. **`schema-validation` (Ontological Drift Gate):**
-   * Runs dedicated structural testing to confirm modifications do not introduce silent drift to core data dictionaries.
+1. **`quality-and-guardrails` (Python 3.12 + `uv sync --locked`):**
+   * **Solo Maintainer Guardrails (`scripts/audit_maintainer_guardrails.py --strict`):** Enforces 100% pure Python monoculture, the `<= 8` runtime dependency budget, deterministic `uv.lock` consistency, and single-file cognitive limits (`< 600` lines).
+   * **Code Quality & Open Science Standards (`scripts/verify_open_source_standards.py`):** Runs `Ruff` formatting and linting, `Mypy` strict static type checking, `Pytest` (`40/40` tests passing with `>= 85%` coverage) including Hypothesis adversarial boundary tests, Darwin Core / governance verification, and `uv audit` zero-CVE dependency scanning.
 
 ---
 
-## 🎯 4. Workspace Roadmap (GitHub Projects Integration)
+## 🎯 5. Workspace Roadmap
 
-Development progress is tracked natively on our automated Kanban workspace board. Tasks are sequenced to prioritize structural data ontology before scaling production endpoints:
+Development progress is tracked in `docs/PROJECT_STATE.md` and `CHANGELOG.md`. Tasks are sequenced to prioritize structural data ontology before scaling production endpoints:
 
 ### 📦 Milestone 1: Core Engine & Legal Foundations [Completed]
-* [x] **Task 1:** Codify strict Pydantic validation schemas with `ConfigDict(strict=True)` in `src/models.py` to handle type enforcement and biological baselines.
-* [x] **Task 2:** Deploy a formal, plain-text `LICENSE.txt` file into the repository root directory to establish our open-science legal framework.
+* [x] **Task 1:** Codify strict Pydantic validation schemas with `ConfigDict(strict=True)` in `src/pipeline/models.py` to handle type enforcement and biological baselines.
+* [x] **Task 2:** Deploy a formal `LICENSE` (MIT) and `CITATION.cff` into the repository root to establish open-science legal and citation metadata.
 
-### 🤖 Milestone 2: Automation & Ingestion Middleware [In Progress]
-* [ ] **Task 3:** Optimize the GitHub Actions multi-version execution matrix and configure required status merge gates.
-* [ ] **Task 4:** Complete the semantic data extraction module inside `src/prompts.py` using clamped zero-temperature Google SDK structured output configurations.
+### 🤖 Milestone 2: Automation, Persistence & v0.3.0 Release [Completed]
+* [x] **Task 3:** Streamline GitHub Actions CI (`quality-and-guardrails`), GitHub Pages (`pages.yml`), and semantic release workflows (`release.yml`).
+* [x] **Task 4:** Implement direct Gemini `responseJsonSchema` binding (`src/pipeline/parser.py`) locked to `temperature=0.0` and `CanineObservation` JSON Schema.
+* [x] **Task 5:** Build the stdlib `sqlite3` Kimball Star Schema storage adapter (`src/pipeline/storage.py`), reconcile PubMed veterinary bounds, and draft the JOSS manuscript (`paper.md`, `paper.bib`).
+
+### 🚀 Milestone 3: Dissemination & Production Scaling [Next]
+* [ ] **Task 6:** Complete JOSS peer-review submission and Zenodo DOI indexing in biodiversity databases.
+* [ ] **Task 7:** Harden Supabase PostgreSQL real-time replication endpoints and automate global Darwin Core Archive (`DwC-A`) export.
 
 ---
 
-## 💰 5. Open-Science Infrastructure Grants (Sponsorship Tiers)
+## 💰 6. Open-Science Infrastructure Grants (Sponsorship Tiers)
 
 Maintaining an unfiltered, independent scientific data infrastructure demands active computational resources. Your financial support directly subsidizes the high-volume token throughput fees of advanced model parsing runs, serverless cloud backends, and live database persistence blocks required to keep this library universally accessible.
 
@@ -148,7 +148,7 @@ If you match our criteria or wish to support computational animal welfare, back 
 
 ---
 
-## 🪪 6. Academic Identity & Permanent Records
+## 🪪 7. Academic Identity & Permanent Records
 
 * **Principal Systems Architect:** Alice Severi Gonçalves
 * **ORCID Persistent Scientific iD:** [0009-0003-0048-8982](https://orcid.org/0009-0003-0048-8982)
