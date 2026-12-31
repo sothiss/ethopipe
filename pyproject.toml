@@ -36,7 +36,7 @@ known-first-party = ["src"]
 
 [dependency-groups]
 dev = [
-    "ruff==0.17.6",
+    "ruff==0.17.8",
     "pre-commit>=4.7.0",
     "hypothesis>=6.170.23",
     "pytest==9.2.0",
