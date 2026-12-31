@@ -48,7 +48,7 @@ Open-source behavioral research tools predominantly focus on event annotation or
 
 # Quality Assurance and Open Science Compliance
 
-`EthoPipe` is released under the MIT License and archived on Zenodo (`DOI: 10.5281/zenodo.21211371`). Automated quality gates include `ruff` formatting and linting, strict `mypy` static type checking across all source modules, a 35-test `pytest` and Hypothesis property-based fuzzing suite achieving 94% total code coverage (100% on `api.py` and `storage.py`), and an automated Solo Maintainer Guardrails audit enforcing pure-Python monoculture, dependency caps, and file cognitive limits (`< 600` lines per file).
+`EthoPipe` is released under the MIT License and archived on Zenodo (`DOI: 10.5281/zenodo.21211371`). Automated quality gates include `ruff` formatting and linting, strict `mypy` static type checking across all source modules, a 40-test `pytest` and Hypothesis property-based fuzzing suite achieving 91% total code coverage (100% on `api.py` and `storage.py`), and an automated Solo Maintainer Guardrails audit enforcing pure-Python monoculture, dependency caps, and file cognitive limits (`< 600` lines per file).
 
 # Acknowledgements
 
