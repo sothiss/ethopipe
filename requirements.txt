@@ -7,24 +7,28 @@ annotated-types==0.9.0
 anyio==4.17.0
     # via
     #   fastapi
-    #   httpx
     #   starlette
 bytecode==0.19.3
     # via ddtrace
+cachetools==8.0.5
+    # via pyiceberg
 certifi==2026.11.20
     # via
-    #   httpcore
-    #   httpx
+    #   requests
     #   sentry-sdk
 cffi==2.1.1 ; platform_python_implementation != 'PyPy'
     # via cryptography
+charset-normalizer==3.5.3
+    # via requests
 click==8.5.1
-    # via uvicorn
+    # via
+    #   pyiceberg
+    #   uvicorn
 cryptography==51.0.1
     # via pyjwt
 ddtrace==4.18.0
     # via ethopipe
-ddtrace-internal==0.6.0
+ddtrace-internal==0.3.0
     # via ddtrace
 deprecation==2.1.0
     # via
@@ -34,31 +38,21 @@ envier==0.6.1
     # via ddtrace
 fastapi==0.170.1
     # via ethopipe
+fsspec==2026.9.0
+    # via pyiceberg
 h11==0.16.0
-    # via
-    #   httpcore
-    #   uvicorn
-h2==4.4.1
-    # via httpx
-hpack==4.2.0
-    # via h2
-httpcore==1.0.9
-    # via httpx
-httpx==0.29.0
-    # via
-    #   postgrest
-    #   realtime
-    #   storage3
-    #   supabase
-    #   supabase-auth
-    #   supabase-functions
-hyperframe==6.2.1
-    # via h2
+    # via uvicorn
 idna==3.22
     # via
     #   anyio
-    #   httpx
+    #   requests
     #   yarl
+markdown-it-py==4.4.0
+    # via rich
+mdurl==0.1.2
+    # via markdown-it-py
+mmh3==5.3.2
+    # via pyiceberg
 multidict==7.3.0
     # via yarl
 numpy==2.4.6 ; python_full_version < '3.12'
@@ -73,7 +67,7 @@ packaging==26.4
     # via deprecation
 pandas==3.1.2
     # via ethopipe
-postgrest==2.34.3
+postgrest==3.0.0a1
     # via supabase
 propcache==0.5.4
     # via yarl
@@ -84,29 +78,61 @@ pydantic==2.14.4
     #   ethopipe
     #   fastapi
     #   postgrest
+    #   pyiceberg
     #   realtime
     #   storage3
     #   supabase-auth
+    #   supabase-functions
+    #   supabase-utils
 pydantic-core==2.50.5
     # via pydantic
+pygments==2.21.1
+    # via rich
+pyiceberg==0.12.0
+    # via storage3
 pyjwt==2.15.1
     # via supabase-auth
+pyparsing==3.3.4
+    # via pyiceberg
+pyroaring==1.2.0
+    # via pyiceberg
+pyrsistent==0.20.0
+    # via supabase-utils
 python-dateutil==4.0.0
-    # via pandas
-realtime==2.34.3
+    # via
+    #   pandas
+    #   strictyaml
+realtime==3.0.0a1
     # via supabase
-sentry-sdk==3.1.0
+requests==2.34.2
+    # via pyiceberg
+rich==15.0.0
+    # via pyiceberg
+sentry-sdk==2.78.0
     # via ethopipe
 starlette==1.11.2
     # via fastapi
-storage3==2.34.3
+storage3==3.0.0a1
     # via supabase
-supabase==2.34.3
+strenum==0.5.0
+    # via supabase-functions
+strictyaml==1.7.3
+    # via pyiceberg
+supabase==3.0.0a1
     # via ethopipe
-supabase-auth==2.34.3
+supabase-auth==3.0.0a1
     # via supabase
-supabase-functions==2.34.3
+supabase-functions==3.0.0a1
     # via supabase
+supabase-utils==3.0.0a1
+    # via
+    #   postgrest
+    #   storage3
+    #   supabase
+    #   supabase-auth
+    #   supabase-functions
+tenacity==9.2.1
+    # via pyiceberg
 typing-extensions==4.16.0
     # via
     #   anyio
@@ -116,6 +142,8 @@ typing-extensions==4.16.0
     #   pydantic-core
     #   realtime
     #   starlette
+    #   storage3
+    #   supabase-utils
     #   typing-inspection
 typing-inspection==0.4.5
     # via
@@ -126,10 +154,12 @@ tzdata==2026.6
     #   pandas
     #   python-dateutil
 urllib3==2.8.1
-    # via sentry-sdk
+    # via
+    #   requests
+    #   sentry-sdk
 uvicorn==0.58.0
     # via ethopipe
-websockets==17.4
+websockets==15.0.1
     # via realtime
 wrapt==2.5.2
     # via ddtrace
@@ -139,3 +169,6 @@ yarl==1.25.1
     #   storage3
     #   supabase
     #   supabase-functions
+    #   supabase-utils
+zstandard==0.26.0
+    # via pyiceberg
