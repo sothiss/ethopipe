@@ -32,6 +32,8 @@ on:
       - "assets/**"
       - "the-project/**"
       - "ethopipe/**"
+      - "canidfold/**"
+      - "dispatches/**"
   pull_request:
     branches: ["main"]
     paths-ignore:
@@ -63,6 +65,8 @@ on:
       - "assets/**"
       - "the-project/**"
       - "ethopipe/**"
+      - "canidfold/**"
+      - "dispatches/**"
   workflow_dispatch:
 
 permissions:
